@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Noor</string>
+    <string name="home_tagline">Read the Quran and practise your recitation</string>
+    <string name="surah_ayah_count">%1$d ayat</string>
+</resources>

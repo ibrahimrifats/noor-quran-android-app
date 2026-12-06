@@ -1,0 +1,38 @@
+# Gradle / Android Studio
+*.iml
+.gradle/
+build/
+/local.properties
+local.properties
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+*.ap_
+*.dex
+/app/release/
+/app/debug/
+
+# IDE
+.idea/*
+!.idea/codeStyles/
+!.idea/runConfigurations/
+.vscode/
+.kotlin/
+
+# Signing and secrets (never commit)
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+google-services.json
+.env
+.env.*
+!.env.example
+
+# OS / tools
+.DS_Store
+Thumbs.db
+*.log
+.claude/settings.local.json
