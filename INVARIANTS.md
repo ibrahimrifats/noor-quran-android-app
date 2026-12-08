@@ -37,7 +37,7 @@ They match the web app's invariants, adapted to Android.
 
 ## Code
 9. **Data goes through ports.** Screens and view models never import a network
-   client, file reader or database for app data. They use `Services`.
+   client, file reader or database for app data. They use ports wired in `AppContainer`.
 10. **UI text lives in resources.** No hard-coded user-facing strings
     (app/src/main/res/values/strings.xml). Layout uses start/end (`padding(start = …)`, `Arrangement.Start`), never left/right, so RTL works (`android:supportsRtl="true"` is set).
 11. **Migrations are append-only.** Database schema changes (Room or DataStore) add a

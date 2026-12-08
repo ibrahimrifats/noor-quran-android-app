@@ -18,19 +18,26 @@ Read `INVARIANTS.md` before changing anything. Those rules are hard limits.
 | --- | --- |
 | Stack | Kotlin 2.4, Jetpack Compose (Material 3), AGP 9 with Gradle Kotlin DSL and a version catalog (`gradle/libs.versions.toml`), coroutines and Flow, JUnit 4 |
 | Run | Open the folder in Android Studio and press Run |
-| Code | `app/src/main/java/com/noor/quran/`: `model/` (data shapes), `data/ports/` (what the UI needs), `data/adapters/` (how it's done), `data/Services` (composition root), `ui/` (screens) |
-| Tests | `app/src/test/java/com/noor/quran/` |
+| Code | Gradle modules: `:app` (`AppContainer`, the composition root), `:core:*` (model, network, storage, data ports + adapters, audio, recitation, i18n, design), `:feature:*` (screens). Map and rules in `docs/architecture.md` |
+| Tests | `src/test/` in each module (JVM, no emulator). Contract fixtures: `core/data/src/test/resources/contract/` |
+| Data contract | `learn-quran-with-ai/docs/api/mobile-contract.md`: every endpoint, file and table this app may use |
+| Work plan | `docs/tasks/`: small, ordered task files (start at `docs/tasks/README.md`) |
 | Architecture | `docs/architecture.md` (ports, adapters, services; offline; scale) |
 | Decisions | `docs/adr/` (why things are the way they are) |
 | Specs | `openspec/` (planned and active changes) |
 | Skills | `.agents/skills/` (`.claude/skills` points here) |
 | Web app (reference) | `learn-quran-with-ai`: same ports, same data, same invariants. Port a feature from there rather than reinventing it |
 
-**Commands** (from the repo root): `make build`, `make test`, `make check` (Android lint, unit tests, debug build).
+**Commands** (from the repo root): `make build`, `make test`, `make check` (module graph, Android lint, unit tests, debug build), `make contract` (copy the web's data fixtures), `make strings` (regenerate UI text from the web's `en.json`).
 
 
 ## Pick the right workflow
 
+- **A task file from `docs/tasks/`** → follow it exactly: do the lowest
+  open task whose dependencies are done, touch only the files it lists, keep
+  the ports and contracts it gives, and finish with `make check`. If the task
+  is marked **Architect review**, stop after the plan and ask the maintainer.
+  Never change a port, the data contract or `INVARIANTS.md` from a task.
 - **Bug, crash, ANR/hang, slow screen** → `incident-response` skill.
 - **Feature, refactor, architecture** → `feature-design` skill (OpenSpec:
   propose → approval → apply → archive).

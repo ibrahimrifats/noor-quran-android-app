@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Noor</string>
-    <string name="home_tagline">Read the Quran and practise your recitation</string>
-    <string name="surah_ayah_count">%1$d ayat</string>
+    <!-- Launcher name only. Every UI string comes from :core:i18n, generated from the web's en.json. -->
+    <string name="app_name" translatable="false">Noor</string>
 </resources>

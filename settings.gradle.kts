@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             content {
@@ -23,4 +24,18 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Noor Quran"
+
+// The module map: docs/architecture.md explains each one and who may depend on whom.
 include(":app")
+
+include(":core:common")
+include(":core:model")
+include(":core:network")
+include(":core:storage")
+include(":core:data")
+include(":core:audio")
+include(":core:recitation")
+include(":core:i18n")
+include(":core:design")
+
+include(":feature:home")
