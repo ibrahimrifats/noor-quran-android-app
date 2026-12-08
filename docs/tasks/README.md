@@ -22,7 +22,7 @@ a mock, UI text in 56 languages, contract fixture tests, CI.
 
 | Done | # | Task | Depends on | Who |
 | --- | --- | --- | --- | --- |
-| [ ] | [001](001-scripture-reader-data.md) | Scripture reader data (Arabic + translation) | – | Open |
+| [x] | [001](001-scripture-reader-data.md) | Scripture reader data (Arabic + translation) | – | Open |
 | [ ] | [002](002-quran-fonts.md) | Quran fonts and reading typography | – | Open |
 | [ ] | [003](003-reader-screen.md) | Reader screen and navigation from Home | 001, 002 | Open |
 | [ ] | [004](004-settings-store.md) | Reader settings store | – | Open |

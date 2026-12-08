@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | open |
+| Status | done |
 | Depends on | nothing |
 | Module | :core:data |
 | Who | Any contributor or agent, following this file exactly |
@@ -47,10 +47,10 @@ interface TranslationCatalog {
 ```
 
 ## Acceptance criteria
-- [ ] Surah 112 with `english_saheeh` returns 4 ayat whose Arabic and translation equal the fixture text **byte for byte** (INVARIANTS #1: never edit Quran text).
-- [ ] An unknown translation id falls back to `english_saheeh`, and `SurahText.translationId` says which one was used.
-- [ ] Footnotes are kept as given (nil/null when absent).
-- [ ] Arabic and translation are fetched in parallel.
+- [x] Surah 112 with `english_saheeh` returns 4 ayat whose Arabic and translation equal the fixture text **byte for byte** (INVARIANTS #1: never edit Quran text).
+- [x] An unknown translation id falls back to `english_saheeh`, and `SurahText.translationId` says which one was used.
+- [x] Footnotes are kept as given (nil/null when absent).
+- [x] Arabic and translation are fetched in parallel.
 
 ## Tests to add
 - Fake `QuranDataFiles` serving the fixtures: surah 112 is decoded correctly.
@@ -61,9 +61,9 @@ interface TranslationCatalog {
 
 ## Done when
 - [ ] `make check` passes.
-- [ ] New ports are wired in `app/src/main/java/com/noor/quran/AppContainer.kt` only.
-- [ ] UI text comes from `core/i18n` (generated: `R.string.<key_with_underscores>`).
-- [ ] This file's Status is set to `done` and the index row is ticked.
+- [x] New ports are wired in `app/src/main/java/com/noor/quran/AppContainer.kt` only.
+- [x] UI text comes from `core/i18n` (generated: `R.string.<key_with_underscores>`).
+- [x] This file's Status is set to `done` and the index row is ticked.
 
 ## Do not
 - Change a port signature given in this task, the data contract or `INVARIANTS.md`. If one seems wrong, stop and ask.

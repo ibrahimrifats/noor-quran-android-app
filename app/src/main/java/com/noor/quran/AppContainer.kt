@@ -4,9 +4,13 @@ import android.content.Context
 import com.noor.quran.core.data.adapters.BundledSurahCatalog
 import com.noor.quran.core.data.adapters.CachedQuranDataFiles
 import com.noor.quran.core.data.adapters.RemoteAppConfigSource
+import com.noor.quran.core.data.adapters.StaticScriptureReader
+import com.noor.quran.core.data.adapters.StaticTranslationCatalog
 import com.noor.quran.core.data.ports.AppConfigSource
 import com.noor.quran.core.data.ports.QuranDataFiles
+import com.noor.quran.core.data.ports.ScriptureReader
 import com.noor.quran.core.data.ports.SurahCatalog
+import com.noor.quran.core.data.ports.TranslationCatalog
 import com.noor.quran.core.network.HttpClient
 import com.noor.quran.core.network.OkHttpHttpClient
 import com.noor.quran.core.network.RetryingHttpClient
@@ -49,6 +53,10 @@ class AppContainer(context: Context) {
     val quranFiles: QuranDataFiles = CachedQuranDataFiles(appConfig, http, storage.cache, storage.downloads)
 
     val surahs: SurahCatalog = BundledSurahCatalog()
+
+    val scripture: ScriptureReader = StaticScriptureReader(quranFiles)
+
+    val translations: TranslationCatalog = StaticTranslationCatalog(quranFiles)
 
     /** The mock until the Quran Lab SDK task lands (docs/tasks). */
     val pronunciation: PronunciationEngine = MockPronunciationEngine()
