@@ -20,6 +20,8 @@ local.properties
 !.idea/runConfigurations/
 .vscode/
 .kotlin/
+# VS Code Java/Kotlin extension output (copies of src/)
+bin/
 
 # Signing and secrets (never commit)
 *.jks
