@@ -41,6 +41,8 @@ previews pass fakes to the same constructor.
 | `:core:recitation` | JVM | `PronunciationEngine` port + mock (the Quran Lab SDK adapter comes in a task) | model |
 | `:core:i18n` | Android lib | UI text **generated** from the web's `en.json` (56 languages), `LocaleDefaults` | model |
 | `:core:design` | Android lib | `NoorTheme`, colours, fonts and shared Compose components | nothing |
+| `:core:settings` | Android lib | `SettingsStore` port + DataStore adapter (reader settings, language, appearance) | model |
+| `:core:reminders` | Android lib | `WorkManagerReminderScheduler` (the `ReminderScheduler` adapter: daily reminder, Verse of the Day) | model, data, common, i18n |
 | `:feature:<name>` | Android lib + Compose | One screen or flow: composables + view model | model, data, design, i18n, audio, recitation |
 
 `make graph` (`scripts/check-module-graph.sh`) enforces the arrows. A feature

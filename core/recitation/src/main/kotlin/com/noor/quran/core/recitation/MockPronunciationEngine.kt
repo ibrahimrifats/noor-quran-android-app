@@ -23,7 +23,7 @@ public class MockPronunciationEngine : PronunciationEngine {
 
     override fun isReady(): Boolean = ready
 
-    override fun start(ayat: List<AyahRef>): Flow<RecitationEvent> = callbackFlow {
+    override fun start(ayat: List<AyahRef>, options: RecitationOptions): Flow<RecitationEvent> = callbackFlow {
         stopped.value = false
         trySend(RecitationEvent.Listening)
         stopped.first { it }

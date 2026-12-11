@@ -9,4 +9,7 @@ import com.noor.quran.core.model.SurahText
 public interface ScriptureReader {
     /** Null when [surah] is outside 1..114. Falls back to "english_saheeh" when [translationId] has no file. */
     public suspend fun read(surah: Int, translationId: String): SurahText?
+
+    /** IndoPak display words per ayah (`arabic-indopak/{n}.json`), or null if unavailable. */
+    public suspend fun indopakWords(surah: Int): Map<Int, List<String>>? = null
 }

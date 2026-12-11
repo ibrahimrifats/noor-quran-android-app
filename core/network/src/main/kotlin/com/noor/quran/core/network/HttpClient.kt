@@ -7,7 +7,21 @@ package com.noor.quran.core.network
 public interface HttpClient {
     /** Never throws for HTTP or network failures: they come back as [HttpResponse.Failed]. */
     public suspend fun get(request: HttpRequest): HttpResponse
+
+    /**
+     * Sends a JSON body (Supabase inserts: feedback). Same guarantees as [get].
+     * Never retried by [RetryingHttpClient]: a POST is not idempotent.
+     */
+    public suspend fun post(request: HttpPostRequest): HttpResponse =
+        HttpResponse.Failed(null, UnsupportedOperationException("POST not supported by this client"))
 }
+
+public class HttpPostRequest(
+    public val url: String,
+    public val jsonBody: String,
+    /** Extra headers, e.g. Supabase `apikey` and `Prefer`. Never put a secret here: the app is public. */
+    public val headers: Map<String, String> = emptyMap(),
+)
 
 public data class HttpRequest(
     val url: String,

@@ -12,6 +12,7 @@ import com.noor.quran.core.model.Surah
 import com.noor.quran.core.model.SurahText
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 
 /**
@@ -67,6 +68,18 @@ public class StaticScriptureReader(
         )
     }
 
+    override suspend fun indopakWords(surah: Int): Map<Int, List<String>>? {
+        if (surah !in Surah.NUMBERS) return null
+        return try {
+            val bytes = files.get("arabic-indopak/$surah.json")
+            val dto = ContractJson.decodeFromString<IndopakSurahDto>(bytes.decodeToString())
+            dto.ayat.associate { it.ayah to it.words }
+        } catch (e: DataUnavailableException) {
+            NoorLog.w(TAG, "IndoPak script unavailable for surah $surah", e)
+            null
+        }
+    }
+
     private fun isSafeTranslationId(id: String): Boolean =
         id.isNotEmpty() && id.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it == '_' || it == '-' }
 
@@ -75,3 +88,15 @@ public class StaticScriptureReader(
         private const val TAG = "Noor/Scripture"
     }
 }
+
+@Serializable
+private data class IndopakSurahDto(
+    val surah: Int,
+    val ayat: List<IndopakAyahDto>,
+)
+
+@Serializable
+private data class IndopakAyahDto(
+    val ayah: Int,
+    val words: List<String>,
+)

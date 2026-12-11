@@ -25,7 +25,7 @@ Read `INVARIANTS.md` before changing anything. Those rules are hard limits.
 | Architecture | `docs/architecture.md` (ports, adapters, services; offline; scale) |
 | Decisions | `docs/adr/` (why things are the way they are) |
 | Specs | `openspec/` (planned and active changes) |
-| Skills | `.agents/skills/` (`.claude/skills` points here) |
+| Skills | `.agents/skills/` (`.claude/skills` and `.gemini/skills` point here) |
 | Web app (reference) | `learn-quran-with-ai`: same ports, same data, same invariants. Port a feature from there rather than reinventing it |
 
 **Commands** (from the repo root): `make build`, `make test`, `make check` (module graph, Android lint, unit tests, debug build), `make contract` (copy the web's data fixtures), `make strings` (regenerate UI text from the web's `en.json`).
@@ -41,6 +41,7 @@ Read `INVARIANTS.md` before changing anything. Those rules are hard limits.
 - **Bug, crash, ANR/hang, slow screen** → `incident-response` skill.
 - **Feature, refactor, architecture** → `feature-design` skill (OpenSpec:
   propose → approval → apply → archive).
+- **Any Kotlin / Compose code** (screens, view models, UI state, lists, theming) → `android-compose`.
 - **New data feature** (surah reader, translations, tafseer, bookmarks…) → `add-data-feature`.
 - **New UI text or language** → `add-ui-language`.
 - **Speed, startup, memory, app size** → `perf-scale-audit`.

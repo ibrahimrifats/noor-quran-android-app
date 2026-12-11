@@ -21,7 +21,7 @@ public interface PronunciationEngine {
     public fun isReady(): Boolean
 
     /** Listens while the reader recites [ayat]; ends after [stop] or [cancel]. */
-    public fun start(ayat: List<AyahRef>): Flow<RecitationEvent>
+    public fun start(ayat: List<AyahRef>, options: RecitationOptions = RecitationOptions()): Flow<RecitationEvent>
 
     /** Ends the take gracefully: what is still being processed is reported first. */
     public fun stop()
@@ -37,9 +37,20 @@ public sealed interface RecitationEvent {
     /** Text the model heard so far: shown as "heard", never as a verdict. */
     public data class Heard(val text: String, val settled: Boolean) : RecitationEvent
 
+    /** The take ended and the engine is still working out its checks. */
+    public data object Checking : RecitationEvent
+
+    /** The engine's checks for the take, with the unit tokens it heard (from ref/engine.md only). */
+    public data class Checks(val checks: List<RecitationCheck>, val tokens: List<String>) : RecitationEvent
+
     public data object Ended : RecitationEvent
 
     public data class Failed(val reason: FailureReason) : RecitationEvent
 }
 
 public enum class FailureReason { MICROPHONE_DENIED, MODEL_UNAVAILABLE, DEVICE_UNSUPPORTED, UNKNOWN }
+
+public data class RecitationOptions(
+    /** Show checks whose calibration status is `unverified` or `experimental` (Profile opt-in, default off). */
+    val showsUnvalidatedChecks: Boolean = false,
+)

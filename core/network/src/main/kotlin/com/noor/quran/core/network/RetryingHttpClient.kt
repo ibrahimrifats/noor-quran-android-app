@@ -24,6 +24,8 @@ public class RetryingHttpClient(
         return response
     }
 
+    override suspend fun post(request: HttpPostRequest): HttpResponse = inner.post(request)
+
     private companion object {
         const val TAG = "Noor/Http"
     }

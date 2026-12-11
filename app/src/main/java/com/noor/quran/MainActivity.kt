@@ -1,38 +1,30 @@
 package com.noor.quran
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.noor.quran.core.design.NoorTheme
-import com.noor.quran.feature.home.HomeScreen
-import com.noor.quran.feature.home.HomeViewModel
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    private val container: AppContainer
+        get() = (application as NoorApplication).container
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val container = (application as NoorApplication).container
-
-        // Fresh server settings for the next screens; failures keep the cached copy.
+        // Fresh server settings off the main thread; reading never waits for it.
         lifecycleScope.launch { container.appConfig.refresh() }
+        // A tapped Verse of the Day that launched the app must not be lost.
+        container.reminderScheduler.handleIntent(intent)
 
-        setContent {
-            NoorTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { padding ->
-                    HomeScreen(
-                        viewModel = viewModel { HomeViewModel(container.surahs) },
-                        modifier = Modifier.padding(padding),
-                    )
-                }
-            }
-        }
+        setContent { NoorRoot(container) }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        container.reminderScheduler.handleIntent(intent)
     }
 }
